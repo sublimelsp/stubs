@@ -26,6 +26,7 @@ class LspFoldCommand(LspTextCommand):
     """
 
     capability: str
+    cancel_previous_run: bool
     folding_ranges: list[FoldingRange]
     change_count: int
     folding_region: sublime.Region | None

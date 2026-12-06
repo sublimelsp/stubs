@@ -73,6 +73,7 @@ class LspSelectionSetCommand(sublime_plugin.TextCommand):
 
 class LspDocumentSymbolsCommand(LspTextCommand):
     capability: str
+    cancel_previous_run: bool
     items: list[sublime.ListInputItem[DocumentSymbolValue]]
     kind: int
     cached: bool

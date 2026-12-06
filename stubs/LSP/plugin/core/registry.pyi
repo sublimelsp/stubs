@@ -13,7 +13,7 @@ from .views import (
     uri_from_view as uri_from_view,
 )
 from .windows import WindowManager as WindowManager, WindowRegistry as WindowRegistry
-from typing import Any, Generator, Iterable
+from typing import Any, ClassVar, Generator, Iterable
 
 windows: WindowRegistry
 
@@ -24,7 +24,8 @@ def get_position(
     view: sublime.View, event: dict | None = None, point: int | None = None
 ) -> int | None: ...
 
-class AsyncCommandMixin: ...
+class AsyncCommandMixin:
+    cancel_previous_run: ClassVar[bool]
 
 class LspWindowCommand(sublime_plugin.WindowCommand, AsyncCommandMixin):
     """

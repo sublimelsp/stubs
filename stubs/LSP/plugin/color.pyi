@@ -8,5 +8,6 @@ from .core.views import text_document_identifier as text_document_identifier
 
 class LspColorPresentationCommand(LspTextCommand):
     capability: str
+    cancel_previous_run: bool
     async def run(self, color_information: ColorInformation) -> None: ...
     def want_event(self) -> bool: ...

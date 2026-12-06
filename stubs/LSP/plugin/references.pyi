@@ -27,6 +27,7 @@ OutputMode = Literal["output_panel", "quick_panel"]
 
 class LspSymbolReferencesCommand(LspTextCommand):
     capability: str
+    cancel_previous_run: bool
     def is_enabled(
         self,
         event: dict | None = None,

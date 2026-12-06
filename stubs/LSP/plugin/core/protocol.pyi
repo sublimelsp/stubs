@@ -173,6 +173,10 @@ class Request(Generic[P_contra, R]):
         cls, params: FoldingRangeParams, view: sublime.View
     ) -> Request[FoldingRangeParams, list[FoldingRange] | None]: ...
     @classmethod
+    def linkedEditingRange(
+        cls, params: LinkedEditingRangeParams, view: sublime.View
+    ) -> Request[LinkedEditingRangeParams, LinkedEditingRanges | None]: ...
+    @classmethod
     def formatting(
         cls, params: DocumentFormattingParams, view: sublime.View
     ) -> Request[DocumentFormattingParams, list[TextEdit] | None]: ...

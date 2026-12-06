@@ -26,6 +26,7 @@ from .code_lens import (
 from .core.aio import TaskContainer as TaskContainer
 from .core.constants import (
     AUTO_CLOSE_BRACKETS as AUTO_CLOSE_BRACKETS,
+    AfterChange as AfterChange,
     CODE_LENS_ANNOTATION_SCOPE as CODE_LENS_ANNOTATION_SCOPE,
     ChangeEventAction as ChangeEventAction,
     DIAGNOSTIC_TAG_SCOPES as DIAGNOSTIC_TAG_SCOPES,
@@ -115,7 +116,7 @@ class SemanticTokensData:
     view_change_count: int
     pending_response: RequestController | None
     def __init__(self) -> None: ...
-    async def cancel(self) -> None: ...
+    def cancel(self) -> None: ...
 
 class SessionBuffer(TaskContainer):
     """
@@ -184,8 +185,21 @@ class SessionBuffer(TaskContainer):
     async def on_revert(self, view: sublime.View) -> None: ...
     on_reload = on_revert
     async def purge_changes(
-        self, view: sublime.View, suppress_requests: bool = False
-    ) -> None: ...
+        self, view: sublime.View, *, after_change: AfterChange = ...
+    ) -> None:
+        """
+        Send the pending changes to the server.
+
+        The changes are usually sent after the user stopped typing for `FEATURES_TIMEOUT`, but features that need the
+        current text sooner, like linked editing, send them right away.
+
+        :param      after_change:  What to do with the requests that follow a change, see `_on_after_change`. With
+                                   `NOW` they are made right away, also for changes that were sent earlier with `DEFER`.
+                                   With `DEFER` they are made by the next purge with `NOW`, at the latest after the user
+                                   stopped typing. The requests would otherwise be made, and mostly cancelled again, on
+                                   every key press. With `SKIP` they are not made, and requests that are still deferred
+                                   are dropped.
+        """
     async def on_pre_save(self, view: sublime.View) -> None: ...
     async def on_post_save(self, view: sublime.View, new_uri: DocumentUri) -> None: ...
     def on_userprefs_changed_async(self) -> None: ...

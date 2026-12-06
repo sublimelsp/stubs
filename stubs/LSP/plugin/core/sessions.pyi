@@ -412,6 +412,9 @@ class AbstractViewListener(ABC):
     @abstractmethod
     def on_session_initialized_async(self, session: Session) -> None: ...
     @abstractmethod
+    def do_linked_editing_ranges_async(self) -> None:
+        """Request the linked editing ranges at the caret, if linked editing is enabled and the view has focus."""
+    @abstractmethod
     async def on_session_shutdown(self, session: Session) -> list[Exception]: ...
     @abstractmethod
     def get_diagnostics_async(
@@ -479,8 +482,8 @@ class Logger(ABC):
 class RequestController:
     """Controller for a pending request."""
     def __init__(self, req_id: int, session: Session) -> None: ...
-    async def cancel(self) -> int | None:
-        """Cancel this request. Return the request ID."""
+    def cancel(self) -> int | None:
+        """Cancel this request. Return the request ID, or `None` if the request was already cancelled."""
     @property
     def id(self) -> int:
         """The request ID. If the request was cancelled, raises asyncio.CancelledError."""
@@ -508,7 +511,7 @@ class CancellableRequest(RequestController, Generic[R]):
         However, note that immediately awaiting this object prevents you from ever canceling it.
         When the language server replies with an error, an object of type protocol.Error is returned.
         When the coroutine awaiting the request is cancelled (using task.cancel() or something similar),
-        the cancellation is held off for a bit in order to cancel the request server-side.
+        the request is cancelled as well and a `$/cancelRequest` notification is sent to the server in the background.
         """
 
 def print_to_status_bar(error: ResponseError) -> None: ...
@@ -832,7 +835,13 @@ class Session(APIHandler, TransportCallbacks, TaskContainer):
     def send_request_task_2(
         self, request: Request[P_contra, R]
     ) -> tuple[Promise[R | Error], int]: ...
-    async def cancel_request(self, request_id: int) -> None: ...
+    def cancel_request(self, request_id: int) -> None:
+        """
+        Cancel a pending request.
+
+        The response handlers are replaced and the error handler is invoked synchronously. The `$/cancelRequest`
+        notification is sent to the server in a scheduled task.
+        """
     async def notify(self, notification: Notification[P_contra]) -> None:
         """Send a notification to the server."""
     def send_notification_async(self, notification: Notification[P_contra]) -> None:

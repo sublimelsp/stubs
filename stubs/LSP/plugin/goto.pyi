@@ -45,6 +45,7 @@ class LspGotoCommand(LspTextCommand):
     method: str
     placeholder_text: str
     fallback_command: str
+    cancel_previous_run: bool
     def is_enabled(
         self,
         event: dict | None = None,

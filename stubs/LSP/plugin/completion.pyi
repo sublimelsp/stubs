@@ -7,16 +7,19 @@ from ..protocol import (
     Range,
     TextEdit,
 )
-from .core.aio import run_coroutine as run_coroutine
+from .core.aio import run_on_asyncio_thread as run_on_asyncio_thread
 from .core.constants import (
     COMPLETION_KINDS as COMPLETION_KINDS,
     MarkdownLangMap as MarkdownLangMap,
 )
-from .core.edit import apply_text_edits as apply_text_edits
+from .core.edit import (
+    apply_text_edits as apply_text_edits,
+    parse_lsp_position as parse_lsp_position,
+)
 from .core.logging import debug as debug
 from .core.protocol import Error as Error, Request as Request
 from .core.registry import LspTextCommand as LspTextCommand
-from .core.sessions import Session as Session
+from .core.sessions import CancellableRequest as CancellableRequest, Session as Session
 from .core.settings import userprefs as userprefs
 from .core.type_converters import range_to_region as range_to_region
 from .core.views import (
@@ -24,6 +27,7 @@ from .core.views import (
     FORMAT_STRING as FORMAT_STRING,
     html_wrapper as html_wrapper,
     minihtml as minihtml,
+    offset_to_position as offset_to_position,
     show_lsp_popup as show_lsp_popup,
     text_document_position_params as text_document_position_params,
 )
@@ -95,16 +99,3 @@ class LspSelectCompletionCommand(LspTextCommand):
     completions: ClassVar[dict[SessionName, CompletionsStore]]
     def want_event(self) -> bool: ...
     def run(self, edit: sublime.Edit, index: int, session_name: str) -> None: ...
-
-class LspApplyCompletionCommand(LspTextCommand):
-    def run(
-        self,
-        edit: sublime.Edit,
-        session_name: str,
-        item: CompletionItem,
-        trigger: str,
-        reverse_insert_mode: bool,
-        edit_region: list[int] | None = None,
-        change_count: int | None = None,
-        change_id: list[int] | None = None,
-    ) -> None: ...

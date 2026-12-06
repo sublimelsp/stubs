@@ -84,6 +84,7 @@ def make_header(
 ) -> str: ...
 
 class LspHierarchyCommand(LspTextCommand, ABC):
+    cancel_previous_run: bool
     @classmethod
     @abstractmethod
     def request(

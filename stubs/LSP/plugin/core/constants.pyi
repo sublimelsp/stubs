@@ -44,7 +44,15 @@ class RegionKey(StrEnum):
     CODE_ACTION: str
     DOCUMENT_LINK: str
     HOVER_HIGHLIGHT: str
+    LINKED_EDITING: str
     REFERENCE_HIGHLIGHT: str
+
+class AfterChange(IntEnum):
+    """What `SessionBuffer.purge_changes` does with the requests that follow a change."""
+
+    NOW: int
+    DEFER: int
+    SKIP: int
 
 class ChangeEventAction(IntEnum):
     CUT: int
@@ -119,6 +127,7 @@ SIGNATURE_HELP_FUNCTION_SCOPE: str
 SIGNATURE_HELP_ACTIVE_PARAMETER_SCOPE: str
 SIGNATURE_HELP_INACTIVE_PARAMETER_SCOPE: str
 LIGHTBULB_SCOPE: str
+LINKED_EDITING_SCOPE: str
 COMMAND_TO_CHANGE_EVENT_ACTION: dict[str, ChangeEventAction]
 LANGUAGE_IDENTIFIERS: dict[str, str]
 SEMANTIC_TOKENS_MAP: dict[str, str]

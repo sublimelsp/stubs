@@ -16,6 +16,7 @@ from .core.views import text_document_identifier as text_document_identifier
 
 class LspOpenLinkCommand(LspTextCommand):
     capability: str
+    cancel_previous_run: bool
     def is_enabled(
         self, event: dict | None = None, point: int | None = None
     ) -> bool: ...

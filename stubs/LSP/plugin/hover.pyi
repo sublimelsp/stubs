@@ -72,6 +72,7 @@ class LinkKind:
 link_kinds: list[LinkKind]
 
 class LspHoverCommand(LspTextCommand):
+    cancel_previous_run: bool
     def __init__(self, view: sublime.View) -> None: ...
     async def run(
         self,

@@ -8,7 +8,7 @@ from .sessions import (
     RequestController as RequestController,
     SessionViewProtocol as SessionViewProtocol,
 )
-from typing import Any, Coroutine
+from typing import Any
 from weakref import ref
 
 class ActiveRequest:
@@ -24,6 +24,6 @@ class ActiveRequest:
         controller: RequestController,
         request: Request[Any, Any],
     ) -> None: ...
-    def cancel(self) -> Coroutine[None, None, int | None]: ...
+    def cancel(self) -> int | None: ...
     def on_request_canceled_async(self) -> None: ...
     def update_progress_async(self, params: dict[str, Any]) -> None: ...

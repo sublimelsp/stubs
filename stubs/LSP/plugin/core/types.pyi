@@ -142,6 +142,8 @@ class Settings:
     initially_folded: list[str]
     inlay_hints_max_length: int
     link_highlight_style: str
+    linked_editing: bool
+    linked_editing_highlight_style: str
     log_debug: bool
     log_max_size: int
     log_server: bool

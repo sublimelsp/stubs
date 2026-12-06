@@ -11,7 +11,6 @@ from .plugin.code_lens import (
 )
 from .plugin.color import LspColorPresentationCommand as LspColorPresentationCommand
 from .plugin.completion import (
-    LspApplyCompletionCommand as LspApplyCompletionCommand,
     LspCommitCompletionWithOppositeInsertMode as LspCommitCompletionWithOppositeInsertMode,
     LspResolveDocsCommand as LspResolveDocsCommand,
     LspSelectCompletionCommand as LspSelectCompletionCommand,
@@ -80,6 +79,9 @@ from .plugin.hover import (
 from .plugin.inlay_hint import (
     LspInlayHintClickCommand as LspInlayHintClickCommand,
     LspToggleInlayHintsCommand as LspToggleInlayHintsCommand,
+)
+from .plugin.linked_editing import (
+    LspApplyLinkedEditsCommand as LspApplyLinkedEditsCommand,
 )
 from .plugin.panels import (
     LspClearLogPanelCommand as LspClearLogPanelCommand,
